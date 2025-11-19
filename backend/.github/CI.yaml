@@ -1,0 +1,25 @@
+name: CurlUp Pipeline CI 
+
+on:
+  push: 
+    branches:
+      -"main"
+      -"feature/**"
+      -"dev"
+      -"uat"
+  pull_request:
+    branches:
+      -"main"
+
+jobs:
+  tests:
+    name: Run Test 
+    uses: ./.github/workflow/link-test.yaml
+    secrets: inherit
+
+  docker:
+  name: Build and Run Docker
+  uses: ./.github/workflows/build-docker.yaml
+  secrets: inherit
+  needs: tests
+  if: false

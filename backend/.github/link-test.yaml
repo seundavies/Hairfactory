@@ -1,0 +1,11 @@
+name: Lint Python Scripts and Run tests
+
+on: 
+  workflow_call
+
+jobs: 
+  Lint-Test:
+   runs-on: ubuntu-latest
+
+
+   steps:
